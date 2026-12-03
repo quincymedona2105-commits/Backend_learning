@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Back End Tasks</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #aec4c2;
+      color: #e6eefc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #031715 0%, #114a5d 100%);
+      text-align: center;
+      padding: 28px 20px 26px;
+      box-shadow: 0 3px 12px rgba(0, 159, 212, 0.2);
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #f8f8f8;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: #d0d2d5;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 48px auto;
+      padding: 0 24px;
+      flex: 1;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 360px));
+      gap: 32px;
+      justify-content: center;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 44px 32px 38px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+      border-color: #cbd5e1;
+    }
+
+    .card-icon {
+      width: 110px;
+      height: 110px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-subtitle {
+      font-size: 1rem;
+      color: #64748b;
+      margin-bottom: 24px;
+      min-height: 22px;
+    }
+
+    .card-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 240px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+    }
+
+    .card-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.35);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>BACK END</h1>
+    <p>Common Hub &amp; Directory for All Backend Tasks, Exercises &amp; Projects</p>
+  </header>
+
+  <main class="container">
+    <div id="cardsGrid" class="cards-grid"></div>
+  </main>
+
+  <footer class="footer">
+    Backend Workspace Directory
+  </footer>
+
+  <script>
+    // Add future backend folders inside this array
+    const backendModules = [
+      {
+        name: "JavaScript",
+        subtitle: "Day 2 & Day 3 Core JS Tasks",
+        href: "JS/index.html",
+        icon: `
+          <svg viewBox="0 0 100 100" width="108" height="108" aria-label="JavaScript">
+            <rect width="100" height="100" rx="8" fill="#F7DF1E" />
+            <text x="54" y="83" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="50" fill="#1E1E1E">JS</text>
+          </svg>
+        `
+      }
+      // Example for future folder:
+      // {
+      //   name: "Node.js",
+      //   subtitle: "Day 1 to Day 5 Tasks",
+      //   href: "Node/index.html",
+      //   icon: `<svg ...></svg>`
+      // }
+    ];
+
+    const grid = document.getElementById("cardsGrid");
+
+    backendModules.forEach((mod) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-icon">${mod.icon}</div>
+        <p class="card-subtitle">${mod.subtitle}</p>
+        <a class="card-btn" href="${mod.href}">${mod.name}</a>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
