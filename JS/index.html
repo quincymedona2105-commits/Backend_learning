@@ -53,9 +53,10 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: #92400e;
+      text-align: center;
     }
 
     .container {
@@ -142,6 +143,80 @@
       transform: translateY(-1px);
     }
 
+    .task-panel {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 6px 20px rgba(120, 53, 15, 0.08);
+      border: 1.5px solid #fef3c7;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px dashed #eab308;
+    }
+
+    .panel-header h2 {
+      font-size: 1.15rem;
+      color: #78350f;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #d97706;
+      background: #ffffff;
+      color: #b45309;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fef3c7;
+    }
+
+    .code-box {
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      white-space: pre;
+      overflow-x: auto;
+      min-height: 360px;
+    }
+
+    .code-frame {
+      width: 100%;
+      height: 68vh;
+      min-height: 380px;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .hidden {
+      display: none;
+    }
+
     @media (max-width: 600px) {
       .topbar {
         flex-direction: column;
@@ -156,13 +231,26 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="back-btn" href="../index.html">&larr; Back to Hub</a>
-    <h1 class="topbar-title">&#9889; JavaScript Tasks</h1>
+    <a id="backBtn" class="back-btn" href="../index.html">&larr; Back to Hub</a>
+    <h1 id="topbarTitle" class="topbar-title">&#9889; JavaScript Tasks</h1>
   </header>
 
   <main class="container">
-    <h2 class="section-heading">Core JavaScript</h2>
-    <div id="daysGrid" class="days-grid"></div>
+    <section id="directoryView">
+      <h2 class="section-heading">Core JavaScript</h2>
+      <div id="daysGrid" class="days-grid"></div>
+    </section>
+
+    <section id="taskView" class="task-panel hidden">
+      <div class="panel-header">
+        <h2 id="taskTitle">Source Code</h2>
+        <div class="actions">
+          <a id="viewSourceBtn" class="btn-secondary" href="#">Open Raw File</a>
+        </div>
+      </div>
+      <pre id="codeBox" class="code-box hidden"></pre>
+      <iframe id="codeFrame" class="code-frame hidden" title="Task Source Code"></iframe>
+    </section>
   </main>
 
   <script>
@@ -176,41 +264,81 @@
     // Add new Day folders and tasks here
     const jsDays = [
       {
+        id: "day-2",
         day: "Day-2",
         topic: "Variables, Scope & Closures",
         tasks: [
-          { label: "Task-1 (index.js)", href: "Day_2/index.html" }
+          { label: "Task-1 (index.js)", src: "Day_2/index.js" }
         ]
       },
       {
+        id: "day-3",
         day: "Day-3",
         topic: "Loops & Total Sum",
         tasks: [
-          { label: "Task-1 (loop.js)", href: "Day_3/index.html" }
+          { label: "Task-1 (loop.js)", src: "Day_3/loop.js" }
         ]
       }
-      
     ];
 
-    const daysGrid = document.getElementById("daysGrid");
+    const params = new URLSearchParams(window.location.search);
+    const activeDayId = params.get("day");
+    const activeTaskIndex = Number(params.get("task"));
 
-    jsDays.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "day-card";
+    const activeDay = jsDays.find((d) => d.id === activeDayId);
+    const activeTask = activeDay && activeDay.tasks[activeTaskIndex];
 
-      const buttonsHtml = item.tasks
-        .map((task) => `<a class="task-btn" href="${task.href}">${task.label}</a>`)
-        .join("");
+    if (activeDay && activeTask) {
+      document.title = `${activeDay.day} - ${activeTask.label}`;
+      document.getElementById("backBtn").href = "index.html";
+      document.getElementById("backBtn").innerHTML = "&larr; Back to Tasks";
+      document.getElementById("topbarTitle").textContent = `${activeDay.day} — ${activeDay.topic}`;
 
-      card.innerHTML = `
-        ${jsBadgeSvg}
-        <h3 class="day-title">${item.day}</h3>
-        <p class="day-topic">${item.topic}</p>
-        <div class="tasks-list">${buttonsHtml}</div>
-      `;
+      document.getElementById("directoryView").classList.add("hidden");
+      document.getElementById("taskView").classList.remove("hidden");
+      document.getElementById("taskTitle").textContent = `Source Code (${activeTask.src})`;
+      document.getElementById("viewSourceBtn").href = activeTask.src;
 
-      daysGrid.appendChild(card);
-    });
+      const codeBox = document.getElementById("codeBox");
+      const codeFrame = document.getElementById("codeFrame");
+
+      fetch(activeTask.src)
+        .then((res) => {
+          if (!res.ok) throw new Error("Failed to load");
+          return res.text();
+        })
+        .then((code) => {
+          codeBox.textContent = code;
+          codeBox.classList.remove("hidden");
+        })
+        .catch(() => {
+          codeFrame.src = activeTask.src;
+          codeFrame.classList.remove("hidden");
+        });
+    } else {
+      const daysGrid = document.getElementById("daysGrid");
+
+      jsDays.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "day-card";
+
+        const buttonsHtml = item.tasks
+          .map(
+            (task, index) =>
+              `<a class="task-btn" href="index.html?day=${encodeURIComponent(item.id)}&task=${index}">${task.label}</a>`
+          )
+          .join("");
+
+        card.innerHTML = `
+          ${jsBadgeSvg}
+          <h3 class="day-title">${item.day}</h3>
+          <p class="day-topic">${item.topic}</p>
+          <div class="tasks-list">${buttonsHtml}</div>
+        `;
+
+        daysGrid.appendChild(card);
+      });
+    }
   </script>
 </body>
 </html>
