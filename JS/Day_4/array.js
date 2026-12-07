@@ -1,8 +1,6 @@
 //Task 1
 console.log("Task 1");
-
 let arr1 = [10, 20, 30];
-
 for (let i = 0; i < arr1.length; i++) {
     console.log(arr1[i]);
 }
@@ -10,11 +8,8 @@ for (let i = 0; i < arr1.length; i++) {
 
 // Task 2
 console.log("Task 2");
-
 let arr2 = [5, 10, 15];
-
 let sum = 0;
-
 for (let i = 0; i < arr2.length; i++) {
     sum = sum + arr2[i];
 }
