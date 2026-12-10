@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Tasks</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg-page: #f3f9ff;
+      --bg-topbar: #e0f2fe;
+      --border-soft: #bae6fd;
+      --border-hover: #38bdf8;
+      --text-primary: #0c4a6e;
+      --text-secondary: #075985;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-page);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1.5px solid var(--border-soft);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background-color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .topbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 38px auto;
+      padding: 0 24px 48px;
+    }
+
+    .section-heading {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding-bottom: 12px;
+      margin-bottom: 30px;
+      border-bottom: 1.5px dashed var(--border-hover);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 28px;
+    }
+
+    .day-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.08);
+      border: 1.5px solid #e0f2fe;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.14);
+      border-color: var(--border-hover);
+    }
+
+    .day-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background-color: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: var(--accent-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .day-tasks-section {
+      border-top: 1.5px dashed var(--border-soft);
+    }
+
+    .task-pills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .task-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background-color: #f0f9ff;
+      border: 1px solid var(--border-soft);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .task-pill-link:hover {
+      background-color: #e0f2fe;
+      border-color: var(--border-hover);
+      color: var(--accent-dark);
+    }
+
+    .open-task-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .open-task-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.34);
+    }
+
+    .btn-arrow {
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .back-btn {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-btn" href="../index.html">&larr; Back to Hub</a>
+    <h1 class="topbar-title"><i class="fa-brands fa-react" style="color: #0284c7;"></i> React Tasks</h1>
+  </header>
+
+  <main class="container">
+    <h2 class="section-heading">Core React</h2>
+
+    <div class="days-grid">
+
+      <!-- Day_1 Card -->
+      <article class="day-card" data-title="day_1 component process" data-folder="day_1">
+        <div class="day-card-header" style="margin-bottom: 8px;">
+          <span class="day-pill"><i class="fa-regular fa-folder"></i> Day_1</span>
+        </div>
+        <h3 class="day-title" style="font-size: 20px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">
+          Day_1
+        </h3>
+
+        <div class="day-tasks-section" style="margin-top: 14px; margin-bottom: 14px; padding-top: 14px;">
+          <div class="task-pills-list">
+            <a href="Day_1/componentprocess/src/App.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/App.jsx"><i class="fa-brands fa-react"></i> App</a>
+            <a href="Day_1/componentprocess/src/main.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/main.jsx"><i class="fa-brands fa-react"></i> Main</a>
+            <a href="Day_1/componentprocess/src/components/Welcome.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/components/Welcome.jsx"><i class="fa-brands fa-react"></i> Welcome</a>
+            <a href="Day_1/componentprocess/src/components/NavBar.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/components/NavBar.jsx"><i class="fa-brands fa-react"></i> NavBar</a>
+            <a href="Day_1/componentprocess/src/components/StudentProfile.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/components/StudentProfile.jsx"><i class="fa-brands fa-react"></i> StudentProfile</a>
+            <a href="Day_1/componentprocess/src/components/Footer.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/components/Footer.jsx"><i class="fa-brands fa-react"></i> Footer</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Day_2 Card (Uncomment and update href when you add Day_2)
+      <article class="day-card" data-title="day_2" data-folder="day_2">
+        <div class="day-card-header" style="margin-bottom: 8px;">
+          <span class="day-pill"><i class="fa-regular fa-folder"></i> Day_2</span>
+        </div>
+        <h3 class="day-title" style="font-size: 20px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">
+          Day_2
+        </h3>
+
+        <div class="day-tasks-section" style="margin-top: 14px; margin-bottom: 14px; padding-top: 14px;">
+          <div class="task-pills-list">
+            <a href="Day_2/your-project/src/App.jsx" class="task-pill-link" title="Open Day_2/your-project/src/App.jsx"><i class="fa-brands fa-react"></i> App</a>
+            <a href="Day_2/your-project/src/main.jsx" class="task-pill-link" title="Open Day_2/your-project/src/main.jsx"><i class="fa-brands fa-react"></i> Main</a>
+          </div>
+        </div>
+      </article>
+      -->
+
+    </div>
+  </main>
+</body>
+</html>
