@@ -180,6 +180,153 @@
       font-size: 0.95rem;
     }
 
+    .task-panel {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.08);
+      border: 1.5px solid #e0f2fe;
+    }
+
+    .task-nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px dashed var(--border-soft);
+    }
+
+    .task-pill-link.active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .task-counter {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: #ffffff;
+      color: var(--accent-dark);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.22);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      white-space: pre;
+      overflow-x: auto;
+      min-height: 360px;
+      max-height: 68vh;
+      overflow-y: auto;
+    }
+
+    .code-frame {
+      width: 100%;
+      height: 62vh;
+      min-height: 360px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .step-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1.5px dashed var(--border-soft);
+    }
+
+    .hidden {
+      display: none;
+    }
+
     @media (max-width: 600px) {
       .topbar {
         flex-direction: column;
@@ -189,135 +336,316 @@
       .back-btn {
         position: static;
       }
+
+      .task-panel {
+        padding: 18px;
+      }
+
+      .step-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .step-nav a,
+      .step-nav span {
+        justify-content: center;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="back-btn" href="../index.html">&larr; Back to Hub</a>
-    <h1 class="topbar-title"><i class="fa-brands fa-react" style="color: #0284c7;"></i> React Tasks</h1>
+    <a id="backBtn" class="back-btn" href="../index.html">&larr; Back to Hub</a>
+    <h1 id="topbarTitle" class="topbar-title"><i class="fa-brands fa-react" style="color: #0284c7;"></i> React Tasks</h1>
   </header>
 
   <main class="container">
-    <h2 class="section-heading">Core React</h2>
+    <section id="directoryView">
+      <h2 class="section-heading">Core React</h2>
+      <div id="daysGrid" class="days-grid"></div>
+    </section>
 
-    <div class="days-grid">
+    <section id="taskView" class="task-panel hidden">
+      <nav id="taskNavTabs" class="task-nav-tabs" aria-label="Day tasks"></nav>
 
-      <!-- Day_1 Card -->
-      <article class="day-card" data-title="day_1 component process" data-folder="day_1">
-        <div class="day-card-header" style="margin-bottom: 8px;">
-          <span class="day-pill"><i class="fa-regular fa-folder"></i> Day_1</span>
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h2 id="taskTitle">Source Code</h2>
+          <span id="taskCounter" class="task-counter"></span>
         </div>
-        <h3 class="day-title" style="font-size: 20px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">
-          Day_1
-        </h3>
-
-        <div class="day-tasks-section" style="margin-top: 14px; margin-bottom: 14px; padding-top: 14px;">
-          <div class="task-pills-list">
-            <a href="Day_1/componentprocess/src/App.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/App.jsx"><i class="fa-brands fa-react"></i> App</a>
-            <a href="Day_1/componentprocess/src/main.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/main.jsx"><i class="fa-brands fa-react"></i> Main</a>
-            <a href="Day_1/componentprocess/src/components/Welcome.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/components/Welcome.jsx"><i class="fa-brands fa-react"></i> Welcome</a>
-            <a href="Day_1/componentprocess/src/components/NavBar.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/components/NavBar.jsx"><i class="fa-brands fa-react"></i> NavBar</a>
-            <a href="Day_1/componentprocess/src/components/StudentProfile.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/components/StudentProfile.jsx"><i class="fa-brands fa-react"></i> StudentProfile</a>
-            <a href="Day_1/componentprocess/src/components/Footer.jsx" class="task-pill-link" title="Open Day_1/componentprocess/src/components/Footer.jsx"><i class="fa-brands fa-react"></i> Footer</a>
-          </div>
+        <div class="actions">
+          <button id="copyCodeBtn" class="btn-secondary hidden" type="button"><i class="fa-regular fa-copy"></i> Copy Code</button>
+          <a id="viewSourceBtn" class="btn-secondary" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i></a>
         </div>
-      </article>
+      </div>
 
-      <!-- Day_2 Card -->
-      <article class="day-card" data-title="day_2" data-folder="day_2">
-        <div class="day-card-header" style="margin-bottom: 8px;">
-          <span class="day-pill"><i class="fa-regular fa-folder"></i> Day_2</span>
-        </div>
-        <h3 class="day-title" style="font-size: 20px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">
-          Day_2
-        </h3>
+      <pre id="codeBox" class="code-box hidden"></pre>
+      <iframe id="codeFrame" class="code-frame hidden" title="Task Source Code"></iframe>
 
-        <div class="day-tasks-section" style="margin-top: 14px; margin-bottom: 14px; padding-top: 14px;">
-          <div class="task-pills-list">
-            <a href="Day_3/project/src/App.jsx" class="task-pill-link" title="Open Day_3/project/src/App.jsx"><i class="fa-brands fa-react"></i> App</a>
-            <a href="Day_3/project/src/components/Card.jsx" class="task-pill-link" title="Open Day_3/project/src/components/Card.jsx"><i class="fa-brands fa-react"></i> Card</a>
-            <a href="Day_3/project/src/components/ActionButton.jsx" class="task-pill-link" title="Open Day_3/project/src/components/ActionButton.jsx"><i class="fa-brands fa-react"></i> ActionButton</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Day_3 Card -->
-      <article class="day-card" data-title="day_3" data-folder="day_3">
-        <div class="day-card-header" style="margin-bottom: 8px;">
-          <span class="day-pill"><i class="fa-regular fa-folder"></i> Day_3</span>
-        </div>
-        <h3 class="day-title" style="font-size: 20px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">
-          Day_3
-        </h3>
-
-        <div class="day-tasks-section" style="margin-top: 14px; margin-bottom: 14px; padding-top: 14px;">
-          <div class="task-pills-list">
-            <a href="https://github.com/quincymedona2105-commits/Backend_learning/tree/a407c9d17ed5eb1076585f75e9a79847b74c0453/React/Day_4/routerprocess/src" class="task-pill-link" title="Open Day_3/project/src/App.jsx"><i class="fa-brands fa-react"></i>Day_3 Tasks</a>
-            <!-- <a href="Day_3/project/src/components/Card.jsx" class="task-pill-link" title="Open Day_3/project/src/components/Card.jsx"><i class="fa-brands fa-react"></i> Card</a>
-            <a href="Day_3/project/src/components/ActionButton.jsx" class="task-pill-link" title="Open Day_3/project/src/components/ActionButton.jsx"><i class="fa-brands fa-react"></i> ActionButton</a> -->
-          </div>
-        </div>
-      </article>
-
-      <!-- Day_4 Card -->
-      <article class="day-card" data-title="day_4" data-folder="day_2">
-        <div class="day-card-header" style="margin-bottom: 8px;">
-          <span class="day-pill"><i class="fa-regular fa-folder"></i> Day_4</span>
-        </div>
-        <h3 class="day-title" style="font-size: 20px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">
-          Day_4
-        </h3>
-
-        <div class="day-tasks-section" style="margin-top: 14px; margin-bottom: 14px; padding-top: 14px;">
-          <div class="task-pills-list">
-            <a href="https://github.com/quincymedona2105-commits/Backend_learning/tree/a407c9d17ed5eb1076585f75e9a79847b74c0453/React/Day_5/navigateprocess/src" class="task-pill-link" title="Open Day_3/project/src/App.jsx"><i class="fa-brands fa-react"></i>Day_4 Tasks</a>
-            <!-- <a href="Day_3/project/src/components/Card.jsx" class="task-pill-link" title="Open Day_3/project/src/components/Card.jsx"><i class="fa-brands fa-react"></i> Card</a>
-            <a href="Day_3/project/src/components/ActionButton.jsx" class="task-pill-link" title="Open Day_3/project/src/components/ActionButton.jsx"><i class="fa-brands fa-react"></i> ActionButton</a> -->
-          </div>
-        </div>
-      </article>
-
-      <!-- Day_5 Card -->
-      <article class="day-card" data-title="day_5" data-folder="day_5">
-        <div class="day-card-header" style="margin-bottom: 8px;">
-          <span class="day-pill"><i class="fa-regular fa-folder"></i> Day_5</span>
-        </div>
-        <h3 class="day-title" style="font-size: 20px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">
-          Day_5
-        </h3>
-
-        <div class="day-tasks-section" style="margin-top: 14px; margin-bottom: 14px; padding-top: 14px;">
-          <div class="task-pills-list">
-            <a href="https://github.com/quincymedona2105-commits/Backend_learning/tree/f25e9c626e6f9254fe8a5f399a269804f0bcac1f/React/Day_6/hookprocess/src" class="task-pill-link" title="Open Day_3/project/src/App.jsx"><i class="fa-brands fa-react"></i>Day_5 Tasks</a>
-            <!-- <a href="Day_3/project/src/components/Card.jsx" class="task-pill-link" title="Open Day_3/project/src/components/Card.jsx"><i class="fa-brands fa-react"></i> Card</a>
-            <a href="Day_3/project/src/components/ActionButton.jsx" class="task-pill-link" title="Open Day_3/project/src/components/ActionButton.jsx"><i class="fa-brands fa-react"></i> ActionButton</a> -->
-          </div>
-        </div>
-      </article>
-
-      <!-- Day_6 Card -->
-      <article class="day-card" data-title="day_6" data-folder="day_6">
-        <div class="day-card-header" style="margin-bottom: 8px;">
-          <span class="day-pill"><i class="fa-regular fa-folder"></i> Day_6</span>
-        </div>
-        <h3 class="day-title" style="font-size: 20px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">
-          Day_6
-        </h3>
-
-        <div class="day-tasks-section" style="margin-top: 14px; margin-bottom: 14px; padding-top: 14px;">
-          <div class="task-pills-list">
-            <a href="https://github.com/quincymedona2105-commits/Backend_learning/tree/522ce938732550b113a88ed33a90a9581b8e0dbf/React/Day_7/crudprocess/src" class="task-pill-link" title="Open Day_3/project/src/App.jsx"><i class="fa-brands fa-react"></i>Day_6 Tasks</a>
-            <!-- <a href="Day_3/project/src/components/Card.jsx" class="task-pill-link" title="Open Day_3/project/src/components/Card.jsx"><i class="fa-brands fa-react"></i> Card</a>
-            <a href="Day_3/project/src/components/ActionButton.jsx" class="task-pill-link" title="Open Day_3/project/src/components/ActionButton.jsx"><i class="fa-brands fa-react"></i> ActionButton</a> -->
-          </div>
-        </div>
-      </article>
-      
-
-      
-
-    </div>
+      <div class="step-nav">
+        <a id="prevTaskBtn" class="btn-secondary" href="#">&larr; Previous</a>
+        <a id="nextTaskBtn" class="btn-primary" href="#">Next &rarr;</a>
+      </div>
+    </section>
   </main>
+
+  <script>
+    // Day cards and their ordered task buttons
+    const reactDays = [
+      {
+        id: "day_1",
+        day: "Day_1",
+        dataTitle: "day_1 component process",
+        dataFolder: "day_1",
+        tasks: [
+          { label: "App", src: "Day_1/componentprocess/src/App.jsx" },
+          { label: "Task_1", src: "Day_1/componentprocess/src/components/Welcome.jsx" },
+          { label: "Task_2", src: "Day_1/componentprocess/src/components/NavBar.jsx" },
+          { label: "Task_3", src: "Day_1/componentprocess/src/components/StudentProfile.jsx" },
+          { label: "Task_4", src: "Day_1/componentprocess/src/components/Footer.jsx" }
+        ]
+      },
+      {
+        id: "day_2",
+        day: "Day_2",
+        dataTitle: "day_2",
+        dataFolder: "day_2",
+        tasks: [
+          { label: "App", src: "Day_3/project/src/App.jsx" },
+          { label: "Task_1", src: "Day_3/project/src/components/Card.jsx" },
+          { label: "Task_2", src: "Day_3/project/src/components/ActionButton.jsx" }
+        ]
+      },
+      {
+        id: "day_3",
+        day: "Day_3",
+        dataTitle: "day_3",
+        dataFolder: "day_3",
+        tasks: [
+          { label: "App", src: "Day_4/routerprocess/src/App.jsx" },
+          { label: "Task_1", src: "Day_4/routerprocess/src/components/NavBar.jsx" }
+        ]
+      },
+      {
+        id: "day_4",
+        day: "Day_4",
+        dataTitle: "day_4",
+        dataFolder: "day_4",
+        tasks: [
+          { label: "App", src: "Day_5/navigateprocess/src/App.jsx" },
+          { label: "Task_1", src: "Day_5/navigateprocess/src/pages/About.jsx" },
+          { label: "Task_2", src: "Day_5/navigateprocess/src/pages/Contact.jsx" },
+          { label: "Task_3", src: "Day_5/navigateprocess/src/pages/Home.jsx" }
+        ]
+      },
+      {
+        id: "day_5",
+        day: "Day_5",
+        dataTitle: "day_5",
+        dataFolder: "day_5",
+        tasks: [
+          { label: "App", src: "Day_6/hookprocess/src/App.jsx" },
+          { label: "Task_1", src: "Day_6/hookprocess/src/components/Task_1.jsx" },
+          { label: "Task_2", src: "Day_6/hookprocess/src/components/Task_2.jsx" }
+        ]
+      },
+      {
+        id: "day_6",
+        day: "Day_6",
+        dataTitle: "day_6",
+        dataFolder: "day_6",
+        tasks: [
+          { label: "App", src: "Day_7/crudprocess/src/App.jsx" },
+          { label: "Task_1", src: "Day_7/crudprocess/src/components/Task_1.jsx" },
+          { label: "Task_2", src: "Day_7/crudprocess/src/components/Task_2.jsx" },
+          { label: "Task_3", src: "Day_7/crudprocess/src/components/Task_3.jsx" },
+          { label: "Task_4", src: "Day_7/crudprocess/src/components/Task_4.jsx" },
+          { label: "Task_5", src: "Day_7/crudprocess/src/components/Task_5.jsx" },
+          { label: "Task_6", src: "Day_7/crudprocess/src/components/Task_6.jsx" }
+        ]
+      }
+      // Example for future day card:
+      // {
+      //   id: "day_7",
+      //   day: "Day_7",
+      //   dataTitle: "day_7",
+      //   dataFolder: "day_7",
+      //   tasks: [
+      //     { label: "App", src: "Day_8/formhandling/src/App.jsx" }
+      //   ]
+      // }
+    ];
+
+    function buildTaskUrl(dayId, taskIndex) {
+      return `index.html?day=${encodeURIComponent(dayId)}&task=${taskIndex}`;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const activeDayId = params.get("day");
+    const rawTaskParam = params.get("task");
+    const activeTaskIndex = rawTaskParam !== null ? Number(rawTaskParam) : NaN;
+
+    const activeDayIndex = reactDays.findIndex((d) => d.id === activeDayId);
+    const activeDay = activeDayIndex >= 0 ? reactDays[activeDayIndex] : null;
+    const activeTask =
+      activeDay && Number.isInteger(activeTaskIndex)
+        ? activeDay.tasks[activeTaskIndex]
+        : null;
+
+    if (activeDay && activeTask) {
+      document.title = `${activeDay.day} - ${activeTask.label}`;
+      const backBtn = document.getElementById("backBtn");
+      backBtn.href = "index.html";
+      backBtn.innerHTML = "&larr; Back to Tasks";
+
+      document.getElementById("topbarTitle").innerHTML =
+        `<i class="fa-brands fa-react" style="color: #0284c7;"></i> ${activeDay.day} &mdash; ${activeTask.label}`;
+
+      document.getElementById("directoryView").classList.add("hidden");
+      document.getElementById("taskView").classList.remove("hidden");
+
+      // document.getElementById("taskTitle").textContent = activeTask.src;
+      // document.getElementById("taskCounter").textContent =
+      //   `${activeDay.day} • Step ${activeTaskIndex + 1} of ${activeDay.tasks.length}`;
+      // document.getElementById("viewSourceBtn").href = activeTask.src;
+
+      // Render tabs for every task inside the current day
+      const navTabs = document.getElementById("taskNavTabs");
+      navTabs.innerHTML = activeDay.tasks
+        .map((task, idx) => {
+          const activeClass = idx === activeTaskIndex ? " active" : "";
+          return `<a href="${buildTaskUrl(activeDay.id, idx)}" class="task-pill-link${activeClass}" title="Open ${task.src}"><i class="fa-brands fa-react"></i> ${task.label}</a>`;
+        })
+        .join("");
+
+      // Compute Previous / Next targets (within the day, then across days)
+      let prevTarget = null;
+      if (activeTaskIndex > 0) {
+        const prevTask = activeDay.tasks[activeTaskIndex - 1];
+        prevTarget = {
+          href: buildTaskUrl(activeDay.id, activeTaskIndex - 1),
+          label: `Previous: ${prevTask.label}`
+        };
+      } else if (activeDayIndex > 0) {
+        const prevDay = reactDays[activeDayIndex - 1];
+        const lastIdx = prevDay.tasks.length - 1;
+        prevTarget = {
+          href: buildTaskUrl(prevDay.id, lastIdx),
+          label: `Prev Day: ${prevDay.day} (${prevDay.tasks[lastIdx].label})`
+        };
+      }
+
+      let nextTarget = null;
+      if (activeTaskIndex < activeDay.tasks.length - 1) {
+        const nextTask = activeDay.tasks[activeTaskIndex + 1];
+        nextTarget = {
+          href: buildTaskUrl(activeDay.id, activeTaskIndex + 1),
+          label: `Next: ${nextTask.label}`
+        };
+      } else if (activeDayIndex < reactDays.length - 1) {
+        const nextDay = reactDays[activeDayIndex + 1];
+        nextTarget = {
+          href: buildTaskUrl(nextDay.id, 0),
+          label: `Next Day: ${nextDay.day} (${nextDay.tasks[0].label})`
+        };
+      }
+
+      const prevBtn = document.getElementById("prevTaskBtn");
+      if (prevTarget) {
+        prevBtn.href = prevTarget.href;
+        prevBtn.innerHTML = `&larr; ${prevTarget.label}`;
+      } else {
+        prevBtn.href = "#";
+        prevBtn.innerHTML = "&larr; Previous";
+        prevBtn.classList.add("btn-disabled");
+        prevBtn.setAttribute("aria-disabled", "true");
+      }
+
+      const nextBtn = document.getElementById("nextTaskBtn");
+      if (nextTarget) {
+        nextBtn.href = nextTarget.href;
+        nextBtn.innerHTML = `${nextTarget.label} &rarr;`;
+      } else {
+        nextBtn.href = "#";
+        nextBtn.innerHTML = "Next &rarr;";
+        nextBtn.classList.add("btn-disabled");
+        nextBtn.setAttribute("aria-disabled", "true");
+      }
+
+      // Keyboard navigation with Left/Right arrow keys
+      document.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const tag = (event.target && event.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (event.key === "ArrowLeft" && prevTarget) {
+          window.location.href = prevTarget.href;
+        } else if (event.key === "ArrowRight" && nextTarget) {
+          window.location.href = nextTarget.href;
+        }
+      });
+
+      // Load file source (with iframe fallback for file:// protocol)
+      const codeBox = document.getElementById("codeBox");
+      const codeFrame = document.getElementById("codeFrame");
+      const copyCodeBtn = document.getElementById("copyCodeBtn");
+
+      fetch(activeTask.src)
+        .then((res) => {
+          if (!res.ok) throw new Error("Failed to load");
+          return res.text();
+        })
+        .then((code) => {
+          codeBox.textContent = code;
+          codeBox.classList.remove("hidden");
+          copyCodeBtn.classList.remove("hidden");
+          copyCodeBtn.addEventListener("click", () => {
+            navigator.clipboard.writeText(code).then(() => {
+              const original = copyCodeBtn.innerHTML;
+              copyCodeBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+              setTimeout(() => {
+                copyCodeBtn.innerHTML = original;
+              }, 1500);
+            }).catch(() => {});
+          });
+        })
+        .catch(() => {
+          codeFrame.src = activeTask.src;
+          codeFrame.classList.remove("hidden");
+        });
+    } else {
+      const daysGrid = document.getElementById("daysGrid");
+
+      reactDays.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "day-card";
+        card.dataset.title = item.dataTitle;
+        card.dataset.folder = item.dataFolder;
+
+        const pillsHtml = item.tasks
+          .map(
+            (task, index) =>
+              `<a href="${buildTaskUrl(item.id, index)}" class="task-pill-link" title="Open ${task.src}"><i class="fa-brands fa-react"></i> ${task.label}</a>`
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="day-card-header" style="margin-bottom: 8px;">
+            <span class="day-pill"><i class="fa-regular fa-folder"></i> ${item.day}</span>
+          </div>
+          <h3 class="day-title" style="font-size: 20px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">
+            ${item.day}
+          </h3>
+          <div class="day-tasks-section" style="margin-top: 14px; margin-bottom: 14px; padding-top: 14px;">
+            <div class="task-pills-list">
+              ${pillsHtml}
+            </div>
+          </div>
+        `;
+
+        daysGrid.appendChild(card);
+      });
+    }
+  </script>
 </body>
 </html>
