@@ -387,6 +387,8 @@
         <a id="prevTaskBtn" class="btn-secondary" href="#">&larr; Previous</a>
         <a id="nextTaskBtn" class="btn-primary" href="#">Next &rarr;</a>
       </div>
+
+      <!-- <a href="Day_8/formhandling/src/App.jsx"></a> -->
     </section>
   </main>
 
@@ -464,17 +466,18 @@
           { label: "Task_5", src: "Day_7/crudprocess/src/components/Task_5.jsx" },
           { label: "Task_6", src: "Day_7/crudprocess/src/components/Task_6.jsx" }
         ]
+      },
+      {
+        id: "day_7",
+        day: "Day_7",
+        dataTitle: "day_7",
+        dataFolder: "day_7",
+        tasks: [
+          { label: "App", src: "Day_8/formhandling/src/App.jsx" }
+        ]
       }
-      // Example for future day card:
-      // {
-      //   id: "day_7",
-      //   day: "Day_7",
-      //   dataTitle: "day_7",
-      //   dataFolder: "day_7",
-      //   tasks: [
-      //     { label: "App", src: "Day_8/formhandling/src/App.jsx" }
-      //   ]
-      // }
+
+    
     ];
 
     function buildTaskUrl(dayId, taskIndex) {
